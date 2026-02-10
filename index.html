@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine 💘</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd1ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.25);
+  width:320px;
+  z-index:2;
+}
+
+h1{
+  color:#ff4d6d;
+}
+
+p{
+  font-size:18px;
+  color:#333;
+  min-height:50px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yesBtn{
+  background:#ff4d6d;
+  color:white;
+}
+
+#noBtn{
+  background:#555;
+  color:white;
+  position:relative;
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="heart" style="left:10%;">💗</div>
+<div class="heart" style="left:25%;animation-delay:2s;">💖</div>
+<div class="heart" style="left:40%;animation-delay:4s;">💕</div>
+<div class="heart" style="left:60%;animation-delay:1s;">💞</div>
+<div class="heart" style="left:80%;animation-delay:3s;">💓</div>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💘</h1>
+  <p id="text">iloveyouuu so muchh abhiiiii 💗</p>
+
+  <button id="yesBtn" onclick="yesClick()">YES 💕</button>
+  <button id="noBtn" onclick="noClick()">NO 🙃</button>
+  <br>
+  <button onclick="playMusic()">Play Music 🎶</button>
+</div>
+
+<audio id="music">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let noCount = 0;
+
+const noTexts = [
+  "are u sure?",
+  "iloveyouuu so muchh abhiiiii",
+  "handsome pls",
+  "I'll buy u chicken biryani",
+  "pls pookie",
+  "but :(",
+  "I'm going to die",
+  "Yepp I'm dead",
+  "u are talking to akshita's ghost",
+  "pls babee",
+  "no :("
+];
+
+function noClick(){
+  if(noCount < noTexts.length){
+    document.getElementById("text").innerText = noTexts[noCount];
+    noCount++;
+  }else{
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random()*80 + "%";
+    noBtn.style.left = Math.random()*80 + "%";
+  }
+}
+
+function yesClick(){
+  document.getElementById("text").innerText =
+  "wowww I love you my penguinnn 😋🩷🩷";
+  document.getElementById("noBtn").style.display="none";
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
